@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro del espacio — Native Garden Planner</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+        <circle cx="24" cy="24" r="22" fill="#e8f5e9"/>
+        <path d="M24 8c-2 8-8 12-12 14 6 2 10 8 12 16 2-8 6-14 12-16-4-2-10-6-12-14z" fill="#1a5c3a"/>
+      </svg>
+      <span class="brand">native garden planner</span>
+    </div>
+    <nav class="header-nav">
+      <a href="catalog.html">Find a Plant</a>
+      <a href="garden-bed.html" class="active">Plan a Garden</a>
+      <a href="design.html">Design</a>
+      <a href="recommendations.html">Recommendations</a>
+    </nav>
+    <div class="header-right">
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <span id="user-name">Usuario</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <h1 class="page-title">Garden Bed Name</h1>
+    <div class="form-group" style="max-width: 400px; margin-bottom: 28px;">
+      <input type="text" id="bed-name" value="Front" placeholder="Nombre del cantero" style="font-size:1rem; padding:12px 14px;" />
+    </div>
+
+    <div class="sun-panel">
+      <div>
+        <h3 style="margin-bottom: 14px; color: var(--primary);">☀ Sun Analysis</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+          Nearby Obstructions — Trees, walls, buildings, or other tall objects that totally block sun
+        </p>
+        <div class="obstructions">
+          <button class="obstruction-btn" data-dir="west" onclick="toggleObs(this)">☐ West</button>
+          <button class="obstruction-btn" data-dir="east" onclick="toggleObs(this)">☐ East</button>
+          <button class="obstruction-btn active" data-dir="south" onclick="toggleObs(this)">☑ South</button>
+          <button class="obstruction-btn" data-dir="north" onclick="toggleObs(this)">☐ North</button>
+        </div>
+      </div>
+
+      <div class="sun-results">
+        <h4 style="margin-bottom: 8px;">Sun Analysis</h4>
+        <div class="sun-row">
+          <span>🌸 Spring</span>
+          <span>Hours per day: <strong id="h-spring">11</strong> · Full Sun</span>
+        </div>
+        <div class="sun-row">
+          <span>☀ Summer</span>
+          <span>Hours per day: <strong id="h-summer">11</strong> · Full Sun</span>
+        </div>
+        <div class="sun-row">
+          <span>🍂 Autumn</span>
+          <span>Hours per day: <strong id="h-autumn">9</strong> · Full Sun</span>
+        </div>
+        <div class="sun-row">
+          <span>❄ Winter</span>
+          <span>Hours per day: <strong id="h-winter">7</strong> · Full Sun</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size: 1.2rem; margin-bottom: 16px;">Plants to Grow in Summer</h2>
+    <div class="cards-grid" id="summer-plants">
+      <div class="plant-card">
+        <div class="plant-card-img">🌿 <button class="btn-add">Add</button></div>
+        <div class="plant-card-body">
+          <h3>Sweet Basil</h3>
+          <p class="scientific">Ocimum Basilicum</p>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-card-img">🥒 <button class="btn-add">Add</button></div>
+        <div class="plant-card-body">
+          <h3>Cucumber</h3>
+          <p class="scientific">Cucumis Sativus</p>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-card-img">🫘 <button class="btn-add">Add</button></div>
+        <div class="plant-card-body">
+          <h3>Common Bean</h3>
+          <p class="scientific">Phaseolus Vulgaris</p>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-card-img">🌽 <button class="btn-add">Add</button></div>
+        <div class="plant-card-body">
+          <h3>Maize</h3>
+          <p class="scientific">Zea Mays</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireAuth();
+    initHeader();
+
+    function toggleObs(btn) {
+      btn.classList.toggle('active');
+      const isActive = btn.classList.contains('active');
+      btn.textContent = (isActive ? '☑ ' : '☐ ') + btn.dataset.dir.charAt(0).toUpperCase() + btn.dataset.dir.slice(1);
+
+      // Simple simulation of sun hours based on obstructions
+      const activeCount = document.querySelectorAll('.obstruction-btn.active').length;
+      const base = [11, 11, 9, 7];
+      const reduction = activeCount * 1.5;
+      document.getElementById('h-spring').textContent = Math.max(4, Math.round(base[0] - reduction));
+      document.getElementById('h-summer').textContent = Math.max(5, Math.round(base[1] - reduction));
+      document.getElementById('h-autumn').textContent = Math.max(3, Math.round(base[2] - reduction));
+      document.getElementById('h-winter').textContent = Math.max(2, Math.round(base[3] - reduction));
+    }
+  </script>
+</body>
+</html>

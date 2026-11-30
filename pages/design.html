@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño del jardín — Native Garden Planner</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+        <circle cx="24" cy="24" r="22" fill="#e8f5e9"/>
+        <path d="M24 8c-2 8-8 12-12 14 6 2 10 8 12 16 2-8 6-14 12-16-4-2-10-6-12-14z" fill="#1a5c3a"/>
+      </svg>
+      <span class="brand">native garden planner</span>
+    </div>
+    <nav class="header-nav">
+      <a href="catalog.html">Find a Plant</a>
+      <a href="garden-bed.html">Plan a Garden</a>
+      <a href="design.html" class="active">Design</a>
+      <a href="recommendations.html">Recommendations</a>
+    </nav>
+    <div class="header-right">
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <span id="user-name">Usuario</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <div>
+        <h1 class="page-title">Mudd Nature Preserve</h1>
+        <p class="page-subtitle">209 placed plants · Arrastra plantas desde el catálogo (próximamente)</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-outline" style="width: auto; padding: 8px 16px;" onclick="alert('Función de guardado en desarrollo')">Save</button>
+        <button class="btn btn-primary" style="width: auto; padding: 8px 16px;" onclick="alert('Exportar diseño — próximamente')">Export</button>
+      </div>
+    </div>
+
+    <div class="design-placeholder">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="8" y="8" width="48" height="48" rx="4" stroke="#1a5c3a" stroke-width="2" fill="#e8f5e9"/>
+        <circle cx="24" cy="28" r="8" fill="#4caf70"/>
+        <circle cx="42" cy="36" r="10" fill="#2d8a56"/>
+        <path d="M12 48 Q20 40 32 48 T52 48" stroke="#1a5c3a" stroke-width="2" fill="none"/>
+      </svg>
+      <h3>Editor de diseño del jardín</h3>
+      <p style="max-width: 360px; text-align: center; font-size: 0.9rem;">
+        Aquí irá el canvas interactivo (estilo Easyscape) donde puedes colocar, mover y escalar plantas sobre el plano del terreno.
+        Por ahora es un placeholder visual. Usa Cursor para conectar un canvas (Konva.js o Fabric.js).
+      </p>
+      <div style="display: flex; gap: 10px; margin-top: 8px;">
+        <button class="btn btn-primary" style="width: auto;" onclick="window.location.href='catalog.html'">Ir al catálogo</button>
+        <button class="btn btn-outline" style="width: auto;" onclick="alert('Plantlist: 209 plants (demo)')">Ver Plantlist</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireAuth();
+    initHeader();
+  </script>
+</body>
+</html>

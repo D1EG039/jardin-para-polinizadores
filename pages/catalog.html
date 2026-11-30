@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Catalog — Native Garden Planner</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+        <circle cx="24" cy="24" r="22" fill="#e8f5e9"/>
+        <path d="M24 8c-2 8-8 12-12 14 6 2 10 8 12 16 2-8 6-14 12-16-4-2-10-6-12-14z" fill="#1a5c3a"/>
+      </svg>
+      <span class="brand">native garden planner</span>
+    </div>
+    <nav class="header-nav">
+      <a href="catalog.html" class="active">Find a Plant</a>
+      <a href="garden-bed.html">Plan a Garden</a>
+      <a href="design.html">Design</a>
+      <a href="recommendations.html">Recommendations</a>
+    </nav>
+    <div class="header-right">
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <span id="user-name">Usuario</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <h1 class="page-title">Plant Catalog</h1>
+    <p class="page-subtitle">Discover native plants for your garden</p>
+
+    <div class="catalog-layout">
+      <aside class="filters-panel">
+        <h3>Filters</h3>
+        <div class="filter-group">
+          <label>Search Plants</label>
+          <input type="text" id="search" placeholder="flower, tree, shrub..." oninput="filterPlants()" />
+        </div>
+        <div class="filter-group">
+          <label>Plant Type</label>
+          <select id="type-filter" onchange="filterPlants()">
+            <option value="">Select plant type...</option>
+            <option value="flower">Flower</option>
+            <option value="shrub">Shrub</option>
+            <option value="tree">Tree</option>
+            <option value="grass">Grass</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Hardiness Zone</label>
+          <select id="zone-filter" onchange="filterPlants()">
+            <option value="">Select hardiness zone...</option>
+            <option value="5">Zone 5</option>
+            <option value="6">Zone 6</option>
+            <option value="7">Zone 7</option>
+            <option value="8">Zone 8</option>
+            <option value="9">Zone 9</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sun Needs</label>
+          <select id="sun-filter" onchange="filterPlants()">
+            <option value="">Any</option>
+            <option value="full">Full Sun</option>
+            <option value="part">Part Sun</option>
+            <option value="shade">Shade</option>
+          </select>
+        </div>
+      </aside>
+
+      <section>
+        <p style="margin-bottom: 16px; color: var(--text-muted); font-size: 0.9rem;">
+          <strong id="count">8</strong> Plants · Showing filtered results
+        </p>
+        <div class="cards-grid" id="plants-grid">
+          <!-- Plants injected by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireAuth();
+    initHeader();
+
+    const PLANTS = [
+      { name: "Tall Bellflower", sci: "Campanula Americana", type: "flower", zone: "7", sun: "part", hours: "2-6 HRS", emoji: "🌸" },
+      { name: "Yellow Monkeyflower", sci: "Mimulus Guttatus", type: "flower", zone: "7", sun: "full", hours: "4-8 HRS", emoji: "🌼" },
+      { name: "Blue Mistflower", sci: "Conoclinium Coelestinum", type: "flower", zone: "7", sun: "part", hours: "4-8 HRS", emoji: "💙" },
+      { name: "Prairie Blazing Star", sci: "Liatris Pycnostachya", type: "flower", zone: "6", sun: "full", hours: "6-8 HRS", emoji: "💜" },
+      { name: "Sweet Basil", sci: "Ocimum Basilicum", type: "herb", zone: "9", sun: "full", hours: "6+ HRS", emoji: "🌿" },
+      { name: "Butterfly Milkweed", sci: "Asclepias Tuberosa", type: "flower", zone: "5", sun: "full", hours: "6-8 HRS", emoji: "🧡" },
+      { name: "Common Lilac", sci: "Syringa Vulgaris", type: "shrub", zone: "5", sun: "full", hours: "6+ HRS", emoji: "💐" },
+      { name: "Goldenrain Tree", sci: "Koelreuteria Paniculata", type: "tree", zone: "6", sun: "full", hours: "6+ HRS", emoji: "🌳" }
+    ];
+
+    function renderPlants(list) {
+      const grid = document.getElementById('plants-grid');
+      document.getElementById('count').textContent = list.length;
+      grid.innerHTML = list.map(p => `
+        <div class="plant-card">
+          <div class="plant-card-img">
+            ${p.emoji}
+            <button class="btn-add" onclick="alert('Añadido a lista: ${p.name}')">Add</button>
+          </div>
+          <div class="plant-card-body">
+            <h3>${p.name}</h3>
+            <p class="scientific">${p.sci}</p>
+            <div class="plant-meta">
+              <span>☀ ${p.hours}</span>
+              <span>Zone ${p.zone}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPlants() {
+      const q = document.getElementById('search').value.toLowerCase();
+      const type = document.getElementById('type-filter').value;
+      const zone = document.getElementById('zone-filter').value;
+      const sun = document.getElementById('sun-filter').value;
+
+      const filtered = PLANTS.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.sci.toLowerCase().includes(q);
+        const matchType = !type || p.type === type;
+        const matchZone = !zone || p.zone === zone;
+        const matchSun = !sun || p.sun === sun;
+        return matchQ && matchType && matchZone && matchSun;
+      });
+      renderPlants(filtered);
+    }
+
+    renderPlants(PLANTS);
+  </script>
+</body>
+</html>
